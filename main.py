@@ -25,6 +25,8 @@ def validate(text: str) -> None:
         raise ValueError(f"entry too long: {len(text)} > {MAX_CHARS}")
     if "\n" in text:
         raise ValueError("entry must be a single line")
+    if any(ord(ch) < 32 for ch in text):
+        raise ValueError("entry must not contain control characters")
 
 
 def confirm() -> None:
