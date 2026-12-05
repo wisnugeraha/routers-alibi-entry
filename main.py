@@ -27,14 +27,19 @@ def validate(text: str) -> None:
         raise ValueError("entry must be a single line")
 
 
-def emit() -> int:
-    """Write the alibi, then read it back to confirm the bytes landed."""
-    validate(ALIBI)
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(ALIBI, encoding="utf-8", newline="")
+def confirm() -> None:
+    """Read the artifact back and refuse any byte-level mismatch."""
     landed = OUT_PATH.read_text(encoding="utf-8")
     if landed != ALIBI:
         raise SystemExit(f"confirm failed: {landed!r} != {ALIBI!r}")
+
+
+def emit() -> int:
+    """Write the alibi, then confirm it landed exactly."""
+    validate(ALIBI)
+    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUT_PATH.write_text(ALIBI, encoding="utf-8", newline="")
+    confirm()
     return len(ALIBI)
 
 
